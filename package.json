@@ -1,0 +1,20 @@
+{
+  "name": "mj-fps",
+  "version": "1.0.0",
+  "description": "MJ-FPS: Retro 3D First-Person Shooter",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "bundle": "esbuild src/game/Game.js --bundle --outfile=bundle.js --format=iife --platform=browser --define:process.env.NODE_ENV=\\\"production\\\"",
+    "dev": "npm run bundle && electron .",
+    "build": "npm run bundle && electron-builder --win"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "esbuild": "^0.24.0"
+  }
+}

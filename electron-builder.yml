@@ -1,0 +1,30 @@
+appId: com.mjfps.game
+productName: MJ-FPS
+copyright: "Copyright 2026"
+
+directories:
+  output: dist
+
+files:
+  - main.js
+  - preload.js
+  - index.html
+  - bundle.js
+  - styles/**
+  - "!src/**"
+  - "!node_modules/electron/**"
+  - "!node_modules/electron-builder/**"
+  - "!node_modules/esbuild/**"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: MJ-FPS

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MJ-FPS</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <div id="hud">
+    <div id="hud-topleft">
+      <div class="hud-label">HEALTH</div>
+      <div id="health-bar"><div id="health-fill"></div></div>
+      <div id="health-value">100</div>
+    </div>
+
+    <div id="hud-topright">
+      <div id="level-display">SECTOR 1</div>
+      <div id="score-display">SCORE: 0</div>
+      <div id="kill-display">KILLS: 0</div>
+      <div id="timer-display">0:00</div>
+    </div>
+
+    <div id="hud-bottomright">
+      <div id="weapon-name">PISTOL</div>
+      <div id="ammo-display"><span id="ammo-current">30</span> / <span id="ammo-max">60</span></div>
+      <div id="reload-label" style="display:none">RELOADING...</div>
+    </div>
+
+    <div id="crosshair">
+      <div class="ch-line ch-top"></div>
+      <div class="ch-line ch-bottom"></div>
+      <div class="ch-line ch-left"></div>
+      <div class="ch-line ch-right"></div>
+    </div>
+
+    <div id="damage-flash"></div>
+    <div id="pickup-msg"></div>
+  </div>
+
+  <div id="ui-overlay">
+    <!-- Main Menu -->
+    <div id="main-menu" class="ui-screen">
+      <div class="ui-title">MJ-FPS</div>
+      <div class="ui-subtitle">MOONWALK INTO BATTLE</div>
+      <div class="ui-instructions">
+        <p>MOVE: Arrow Keys &nbsp;|&nbsp; LOOK: Mouse</p>
+        <p>SHOOT: Left Click &nbsp;|&nbsp; RELOAD: R</p>
+        <p>WEAPONS: 1-6 or Mouse Wheel</p>
+        <p>PAUSE: ESC</p>
+      </div>
+      <div class="ui-prompt blink">PRESS ENTER TO START</div>
+    </div>
+
+    <!-- Pause Menu -->
+    <div id="pause-menu" class="ui-screen" style="display:none">
+      <div class="ui-title">PAUSED</div>
+      <button class="ui-btn" id="btn-resume">RESUME (ESC)</button>
+      <button class="ui-btn" id="btn-quit">QUIT GAME</button>
+    </div>
+
+    <!-- Death Screen -->
+    <div id="death-screen" class="ui-screen" style="display:none">
+      <div class="ui-title red">YOU DIED</div>
+      <div id="death-score" class="ui-score">SCORE: 0</div>
+      <button class="ui-btn" id="btn-retry">TRY AGAIN</button>
+      <button class="ui-btn" id="btn-menu">MAIN MENU</button>
+    </div>
+
+    <!-- Level Complete -->
+    <div id="level-complete" class="ui-screen" style="display:none">
+      <div class="ui-title green">SECTOR CLEAR!</div>
+      <div id="complete-info" class="ui-score"></div>
+      <div id="unlock-msg" class="ui-unlock"></div>
+      <button class="ui-btn" id="btn-next-level">NEXT SECTOR</button>
+    </div>
+
+    <!-- Win Screen -->
+    <div id="win-screen" class="ui-screen" style="display:none">
+      <div class="ui-title gold">ALL SECTORS CLEARED!</div>
+      <div class="ui-subtitle">Michael Jackson saves the world.</div>
+      <div id="win-score" class="ui-score"></div>
+      <button class="ui-btn" id="btn-win-menu">MAIN MENU</button>
+    </div>
+  </div>
+
+  <script src="bundle.js"></script>
+</body>
+</html>
