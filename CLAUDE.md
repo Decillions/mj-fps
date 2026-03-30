@@ -13,6 +13,23 @@ npm run build           # Bundle then package as Windows .exe installer (dist/)
 
 Always run `npm run bundle` after editing any file in `src/` before launching.
 
+## Git Workflow
+
+Commit and push to GitHub after every meaningful change — don't batch up large amounts of work before committing.
+
+```bash
+git add <files>
+git commit -m "Short imperative summary of what changed"
+git push
+```
+
+**When to commit:** after each feature added, bug fixed, file created, or working state reached. The goal is that any prior working state can be restored at any time. Never leave a session with uncommitted work.
+
+**Commit message format:** imperative mood, specific to what changed (e.g. `Fix enemy LOS check through diagonal walls`, not `Update code`). Multi-line body is encouraged for non-trivial changes. Always append:
+```
+Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+```
+
 ## Architecture
 
 The game is a **Two-scene Three.js FPS** running inside Electron.
